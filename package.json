@@ -1,0 +1,56 @@
+{
+  "name": "bre-website",
+  "version": "1.0.0",
+  "description": "Site vitrine premium pour BRE - Bâtiment Rénovation Électricité",
+  "main": "backend/src/server.js",
+  "scripts": {
+    "dev": "NODE_ENV=development nodemon backend/src/server.js",
+    "start": "NODE_ENV=production node backend/src/server.js",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "db:migrate": "node backend/src/database/migrate.js",
+    "db:seed": "node backend/src/database/seed.js"
+  },
+  "keywords": [
+    "batiment",
+    "renovation",
+    "electricite",
+    "plomberie",
+    "website"
+  ],
+  "author": "BRE",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "axios": "^1.6.5",
+    "bcrypt": "^5.1.1",
+    "better-sqlite3": "^9.2.2",
+    "cors": "^2.8.5",
+    "dompurify": "^3.0.8",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.1.0",
+    "isomorphic-dompurify": "^2.9.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.1.0",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.9.8",
+    "pg": "^8.11.3",
+    "pino": "^8.17.2",
+    "pino-pretty": "^10.3.1",
+    "resend": "^6.9.2",
+    "sharp": "^0.34.5",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "supertest": "^6.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

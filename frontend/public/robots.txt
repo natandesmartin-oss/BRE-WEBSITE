@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Interdire l'admin
+Disallow: /admin
+
+Sitemap: https://batiment-renovation-amenagement.fr/sitemap.xml

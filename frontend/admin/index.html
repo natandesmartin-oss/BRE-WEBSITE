@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — BRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+  <!-- Auth Guard — must load before body renders -->
+  <script src="/admin/js/auth-guard.js"></script>
+</head>
+<body>
+
+  <!-- Mobile overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <div class="admin-shell">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navigation principale">
+
+      <!-- Brand -->
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 9 12 2 21 9 21 20 3 20 3 9"></polygon>
+            <polyline points="9 20 9 14 15 14 15 20"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">BRA</span>
+          <span class="brand-role">Administration</span>
+        </div>
+        <!-- Mobile close -->
+        <button class="sidebar-close" id="sidebar-close" aria-label="Fermer le menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- User info -->
+      <div class="sidebar-user">
+        <div class="user-avatar" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <div class="user-info">
+          <span class="user-name" id="user-name">Administrateur</span>
+          <span class="user-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            En ligne
+          </span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav" aria-label="Sections du panel">
+        <div class="nav-section-label">Principal</div>
+
+        <a href="#dashboard" class="nav-link active" data-view="dashboard" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </span>
+          <span class="nav-label">Tableau de bord</span>
+        </a>
+
+        <a href="#projects" class="nav-link" data-view="projects">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 9 12 2 21 9 21 20 3 20 3 9"></polygon>
+              <polyline points="9 20 9 14 15 14 15 20"></polyline>
+            </svg>
+          </span>
+          <span class="nav-label">Projets</span>
+        </a>
+
+        <a href="#messages" class="nav-link" data-view="messages">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </span>
+          <span class="nav-label">Messages</span>
+          <span class="nav-badge" id="messages-badge" aria-label="messages non lus">0</span>
+        </a>
+
+        <div class="nav-section-label">Système</div>
+
+        <a href="#sync" class="nav-link" data-view="sync">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </span>
+          <span class="nav-label">Synchronisation</span>
+        </a>
+
+        <a href="#config" class="nav-link" data-view="config">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </span>
+          <span class="nav-label">Configuration</span>
+        </a>
+      </nav>
+
+      <!-- Footer actions -->
+      <div class="sidebar-footer">
+        <a href="/" target="_blank" rel="noopener" class="footer-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          Voir le site
+        </a>
+        <button id="btn-logout" class="btn-logout">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Déconnexion
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN AREA ===== -->
+    <div class="main-wrapper">
+
+      <!-- Top bar -->
+      <header class="topbar" role="banner">
+        <div class="topbar-left">
+          <!-- Mobile menu toggle -->
+          <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <span class="breadcrumb-base">BRA</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <span id="view-title" class="breadcrumb-current">Tableau de bord</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="topbar-btn" id="btn-sync-now" style="display:none;" aria-label="Synchroniser maintenant">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            Synchroniser
+          </button>
+          <div class="topbar-divider" aria-hidden="true"></div>
+          <div class="topbar-time" id="topbar-time" aria-live="off"></div>
+        </div>
+      </header>
+
+      <!-- Page content -->
+      <main class="page-content" role="main">
+
+        <!-- ── DASHBOARD ── -->
+        <section id="view-dashboard" class="view active" aria-label="Tableau de bord">
+
+          <div class="kpi-grid">
+            <div class="kpi-card" data-color="navy">
+              <div class="kpi-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="3 9 12 2 21 9 21 20 3 20 3 9"></polygon>
+                  <polyline points="9 20 9 14 15 14 15 20"></polyline>
+                </svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-value" id="stat-projects">—</div>
+                <div class="kpi-label">Projets actifs</div>
+              </div>
+              <div class="kpi-trend" aria-hidden="true"></div>
+            </div>
+
+            <div class="kpi-card" data-color="gold">
+              <div class="kpi-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-value" id="stat-messages">—</div>
+                <div class="kpi-label">Messages non lus</div>
+              </div>
+              <div class="kpi-trend" aria-hidden="true"></div>
+            </div>
+
+            <div class="kpi-card" data-color="teal">
+              <div class="kpi-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-value" id="stat-last-sync">—</div>
+                <div class="kpi-label">Dernière sync</div>
+              </div>
+              <div class="kpi-trend" aria-hidden="true"></div>
+            </div>
+
+            <div class="kpi-card" data-color="violet">
+              <div class="kpi-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-value" id="stat-uptime">—</div>
+                <div class="kpi-label">Uptime serveur</div>
+              </div>
+              <div class="kpi-trend" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Recent messages on dashboard -->
+          <div class="card" id="dashboard-messages-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2 class="card-title">Derniers messages reçus</h2>
+                <p class="card-subtitle">Messages du formulaire de contact</p>
+              </div>
+              <a href="#messages" class="btn btn-ghost btn-sm" data-view="messages" id="btn-see-all-messages">
+                Voir tout
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:4px;">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+            </div>
+            <div class="card-body no-pad" id="dashboard-messages-list">
+              <div class="loader-center" style="padding:1.5rem;">
+                <div class="spinner" aria-label="Chargement…"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2 class="card-title">État des services</h2>
+                <p class="card-subtitle">Santé du système en temps réel</p>
+              </div>
+              <div class="health-refresh-dot" aria-hidden="true"></div>
+            </div>
+            <div class="card-body" id="health-status">
+              <div class="loader-center">
+                <div class="spinner" aria-label="Chargement…"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── PROJECTS ── -->
+        <section id="view-projects" class="view" aria-label="Gestion des projets">
+          <div class="view-toolbar">
+            <div class="toolbar-left">
+              <h2 class="view-heading">Projets</h2>
+              <span class="count-badge" id="projects-count">—</span>
+            </div>
+            <button class="btn btn-primary" id="btn-add-project">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Ajouter un projet
+            </button>
+          </div>
+
+          <div class="card no-pad">
+            <div class="table-wrapper">
+              <table class="data-table" id="projects-table">
+                <thead>
+                  <tr>
+                    <th style="width:48px;"></th>
+                    <th>Titre</th>
+                    <th>Plateforme</th>
+                    <th>Lieu</th>
+                    <th>Date</th>
+                    <th>Statut</th>
+                    <th style="width:140px;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="projects-tbody">
+                  <tr>
+                    <td colspan="7" class="table-placeholder">
+                      <div class="spinner" aria-label="Chargement…"></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── MESSAGES (Boîte mail) ── -->
+        <section id="view-messages" class="view view-mailbox" aria-label="Messagerie">
+          <div class="mailbox-shell">
+
+            <!-- Sidebar boîte mail -->
+            <aside class="mailbox-sidebar" id="mailbox-sidebar">
+              <button class="btn btn-primary btn-sm mailbox-compose-btn" id="btn-compose-folder">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Nouveau dossier
+              </button>
+
+              <nav class="mailbox-nav">
+                <a class="mailbox-nav-item active" data-box="inbox" href="#">
+                  <span class="mbn-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+                  </span>
+                  <span class="mbn-label">Boîte de réception</span>
+                  <span class="mbn-count" id="mbn-count-inbox"></span>
+                </a>
+                <a class="mailbox-nav-item" data-box="flagged" href="#">
+                  <span class="mbn-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+                  </span>
+                  <span class="mbn-label">Marqués</span>
+                  <span class="mbn-count" id="mbn-count-flagged"></span>
+                </a>
+                <a class="mailbox-nav-item" data-box="archive" href="#">
+                  <span class="mbn-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
+                  </span>
+                  <span class="mbn-label">Archives</span>
+                  <span class="mbn-count" id="mbn-count-archive"></span>
+                </a>
+                <a class="mailbox-nav-item" data-box="trash" href="#">
+                  <span class="mbn-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4h6v2"></path></svg>
+                  </span>
+                  <span class="mbn-label">Corbeille</span>
+                  <span class="mbn-count" id="mbn-count-trash"></span>
+                </a>
+
+                <div class="mailbox-nav-sep" id="mailbox-folders-sep" style="display:none;">Dossiers</div>
+                <div id="mailbox-folders-list"></div>
+              </nav>
+            </aside>
+
+            <!-- Liste des messages -->
+            <div class="mailbox-list-pane" id="mailbox-list-pane">
+              <!-- Toolbar : titre + compteur -->
+              <div class="mailbox-list-toolbar">
+                <div class="mlt-left">
+                  <button class="mailbox-sidebar-toggle" id="btn-mailbox-sidebar-toggle" aria-label="Ouvrir le menu boîte mail" title="Navigation">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                  </button>
+                  <span class="mailbox-box-title" id="mailbox-box-title">Boîte de réception</span>
+                  <span class="count-badge" id="messages-count">—</span>
+                </div>
+                <!-- Bouton Vider la corbeille (toujours visible en Corbeille, hors sélection) -->
+                <button class="mlt-btn-empty-trash" id="btn-empty-trash" style="display:none;" title="Vider définitivement la corbeille">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                  Vider
+                </button>
+              </div>
+
+              <!-- Barre de sélection (apparaît sous le toolbar quand ≥1 coché) -->
+              <div class="mlt-selection-bar" id="mlt-bulk-actions" style="display:none;">
+                <!-- Checkbox tout-sélectionner -->
+                <label class="mlt-sel-all" title="Tout sélectionner / désélectionner">
+                  <input type="checkbox" id="chk-select-all" aria-label="Tout sélectionner">
+                </label>
+                <div class="mlt-sel-divider"></div>
+                <!-- Compteur -->
+                <span class="mlt-sel-count" id="mlt-sel-count"></span>
+                <!-- Actions (icônes uniquement, tooltip sur chaque) -->
+                <div class="mlt-sel-actions">
+                  <button class="mlt-sel-btn" id="btn-bulk-read" data-tooltip="Marquer comme lu" aria-label="Marquer comme lu">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                  <button class="mlt-sel-btn" id="btn-bulk-archive" data-tooltip="Archiver" aria-label="Archiver">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                  </button>
+                  <button class="mlt-sel-btn" id="btn-bulk-unarchive" style="display:none;" data-tooltip="Désarchiver" aria-label="Désarchiver">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/><polyline points="7 14 12 9 17 14"/></svg>
+                  </button>
+                  <button class="mlt-sel-btn mlt-sel-btn--success" id="btn-bulk-restore" style="display:none;" data-tooltip="Restaurer depuis la corbeille" aria-label="Restaurer depuis la corbeille">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+                  </button>
+                </div>
+                <!-- Séparateur + actions destructives poussées à droite -->
+                <div class="mlt-sel-divider mlt-sel-push"></div>
+                <div class="mlt-sel-actions">
+                  <button class="mlt-sel-btn mlt-sel-btn--danger" id="btn-bulk-trash" data-tooltip="Mettre à la corbeille" aria-label="Mettre à la corbeille">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                  </button>
+                  <button class="mlt-sel-btn mlt-sel-btn--danger" id="btn-bulk-delete" style="display:none;" data-tooltip="Supprimer définitivement" aria-label="Supprimer définitivement">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Barre de recherche -->
+              <div class="mailbox-search-bar">
+                <svg class="mailbox-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" class="mailbox-search-input" id="mailbox-search" placeholder="Rechercher par nom, email ou message…" autocomplete="off">
+                <button class="mailbox-search-clear" id="btn-mailbox-search-clear" aria-label="Effacer la recherche" style="display:none;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+
+              <div id="mailbox-list" class="mailbox-list">
+                <div class="loader-center" style="padding:3rem;">
+                  <div class="spinner"></div>
+                </div>
+              </div>
+
+              <!-- Bouton charger plus -->
+              <div class="mailbox-load-more" id="mailbox-load-more" style="display:none;">
+                <button class="btn btn-ghost btn-sm" id="btn-load-more">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+                  Charger plus
+                </button>
+              </div>
+            </div>
+
+            <!-- Panneau de détail -->
+            <div class="mailbox-detail-pane" id="mailbox-detail-pane">
+              <div class="mailbox-detail-empty" id="mailbox-detail-empty">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(14,23,106,.15)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <p>Sélectionnez un message pour le lire</p>
+              </div>
+
+              <div class="mailbox-detail-content" id="mailbox-detail-content" style="display:none;">
+
+                <!-- Barre d'actions principale -->
+                <div class="msg-detail-actions">
+                  <button class="msg-action-btn msg-action-primary" id="btn-msg-reply" title="Répondre par email">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 17 4 12 9 7"></polyline><path d="M20 18v-2a4 4 0 0 0-4-4H4"></path></svg>
+                    Répondre
+                  </button>
+                  <button class="msg-action-btn" id="btn-msg-unread" title="Marquer comme non lu">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Non lu
+                  </button>
+                  <div class="msg-actions-sep"></div>
+                  <button class="msg-action-btn" id="btn-msg-flag" title="Marquer / démarquer">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+                    <span id="btn-msg-flag-label">Marquer</span>
+                  </button>
+                  <button class="msg-action-btn" id="btn-msg-archive" title="Archiver / désarchiver">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
+                    <span id="btn-msg-archive-label">Archiver</span>
+                  </button>
+                  <button class="msg-action-btn" id="btn-msg-move" title="Déplacer dans un dossier">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    Dossier
+                  </button>
+                  <button class="msg-action-btn msg-action-success" id="btn-msg-restore" style="display:none;" title="Restaurer dans la boîte de réception">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 .49-4.5"></path></svg>
+                    Restaurer
+                  </button>
+                  <div class="msg-actions-sep"></div>
+                  <button class="msg-action-btn msg-action-danger" id="btn-msg-trash" title="Mettre à la corbeille / supprimer définitivement">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                    <span id="btn-msg-trash-label">Corbeille</span>
+                  </button>
+                </div>
+
+                <!-- Expéditeur + date -->
+                <div class="msg-detail-meta">
+                  <div class="msg-detail-avatar" id="msg-detail-avatar"></div>
+                  <div class="msg-detail-from">
+                    <div class="msg-from-name" id="msg-from-name"></div>
+                    <div class="msg-from-email">
+                      <a id="msg-from-email-link" href="#"></a>
+                      <span id="msg-from-phone" style="display:none;"></span>
+                    </div>
+                  </div>
+                  <div class="msg-detail-date" id="msg-detail-date"></div>
+                </div>
+
+                <!-- Badges d'état -->
+                <div class="msg-detail-badges" id="msg-detail-badges"></div>
+
+                <!-- Fil de conversation -->
+                <div class="msg-thread" id="msg-thread"></div>
+
+                <!-- Panneau de réponse (glisse depuis le bas) -->
+                <div class="msg-reply-panel" id="msg-reply-panel" style="display:none;">
+                  <div class="mrp-header">
+                    <span class="mrp-title">Répondre à <strong id="mrp-to-name"></strong></span>
+                    <button class="mrp-close" id="btn-mrp-close" aria-label="Fermer">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                  </div>
+                  <div class="mrp-body">
+                    <textarea class="mrp-textarea" id="mrp-body" rows="5" placeholder="Écrivez votre réponse…"></textarea>
+                    <label class="mrp-quote-toggle">
+                      <input type="checkbox" id="mrp-include-quote" checked>
+                      <span class="mrp-quote-check"></span>
+                      Inclure le message original
+                    </label>
+                  </div>
+                  <div class="mrp-footer">
+                    <div class="mrp-feedback" id="mrp-feedback" role="alert"></div>
+                    <div class="mrp-actions">
+                      <button class="btn btn-ghost btn-sm" id="btn-mrp-cancel">Annuler</button>
+                      <a class="btn btn-primary btn-sm" id="btn-mrp-send" href="#" target="_blank" rel="noopener">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        Ouvrir dans mon client email
+                      </a>
+                      <button class="btn btn-ghost btn-sm" id="btn-mrp-mark-replied">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Marquer comme répondu
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Modal confirmation suppression définitive -->
+            <div class="msg-confirm-modal" id="msg-confirm-delete" role="dialog" aria-modal="true" style="display:none;">
+              <div class="msg-confirm-backdrop"></div>
+              <div class="msg-confirm-panel">
+                <div class="msg-confirm-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                </div>
+                <h3 class="msg-confirm-title">Supprimer définitivement ?</h3>
+                <p class="msg-confirm-desc">Ce message sera supprimé de façon permanente. Cette action est irréversible.</p>
+                <div class="msg-confirm-actions">
+                  <button class="btn btn-ghost" id="btn-confirm-cancel">Annuler</button>
+                  <button class="btn btn-danger-solid" id="btn-confirm-delete">Supprimer définitivement</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Overlay sidebar mobile boîte mail -->
+            <div class="mailbox-sidebar-overlay" id="mailbox-sidebar-overlay"></div>
+
+            <!-- Modal édition dossier -->
+            <div class="msg-confirm-modal" id="modal-edit-folder" role="dialog" aria-modal="true" style="display:none;">
+              <div class="msg-confirm-backdrop"></div>
+              <div class="msg-confirm-panel" style="max-width:360px;">
+                <h3 class="msg-confirm-title" style="margin-bottom:1.25rem;">Modifier le dossier</h3>
+                <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.25rem;">
+                  <input type="text" id="edit-folder-name" class="form-input" placeholder="Nom du dossier" style="width:100%;">
+                  <div style="display:flex;align-items:center;gap:0.75rem;">
+                    <label style="font-size:0.8125rem;color:var(--text-secondary);flex-shrink:0;">Couleur :</label>
+                    <div id="folder-color-swatches" style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button class="color-swatch" data-color="#0e176a" style="background:#0e176a;" title="Bleu marine"></button>
+                      <button class="color-swatch" data-color="#b49f40" style="background:#b49f40;" title="Or"></button>
+                      <button class="color-swatch" data-color="#0d7b6e" style="background:#0d7b6e;" title="Teal"></button>
+                      <button class="color-swatch" data-color="#dc2626" style="background:#dc2626;" title="Rouge"></button>
+                      <button class="color-swatch" data-color="#7c3aed" style="background:#7c3aed;" title="Violet"></button>
+                      <button class="color-swatch" data-color="#6b7280" style="background:#6b7280;" title="Gris"></button>
+                      <button class="color-swatch" data-color="#0284c7" style="background:#0284c7;" title="Bleu ciel"></button>
+                      <button class="color-swatch" data-color="#16a34a" style="background:#16a34a;" title="Vert"></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="msg-confirm-actions">
+                  <button class="btn btn-ghost" id="btn-edit-folder-cancel">Annuler</button>
+                  <button class="btn btn-primary" id="btn-edit-folder-save">Enregistrer</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ── CONFIG ── -->
+        <section id="view-config" class="view" aria-label="Configuration">
+          <div class="view-toolbar">
+            <div class="toolbar-left">
+              <h2 class="view-heading">Configuration</h2>
+            </div>
+          </div>
+
+          <form id="config-form" novalidate>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Filtrage des contenus</h3>
+                  <p class="card-subtitle">Mot-clé utilisé pour importer les posts des réseaux sociaux</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="field">
+                  <label class="field-label" for="filter_keyword">Mot-clé de filtrage</label>
+                  <input type="text" id="filter_keyword" name="filter_keyword" class="field-input" placeholder="PROJET">
+                  <p class="field-hint">Les posts contenant ce mot-clé seront importés (insensible à la casse).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Plateformes sociales</h3>
+                  <p class="card-subtitle">Activer ou désactiver les sources de synchronisation</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="toggle-group">
+                  <label class="toggle-row" for="instagram_enabled">
+                    <div class="toggle-info">
+                      <span class="platform-icon platform-instagram" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                      </span>
+                      <div>
+                        <strong class="toggle-name">Instagram Business</strong>
+                        <span class="toggle-desc">Synchroniser les posts Instagram marqués</span>
+                      </div>
+                    </div>
+                    <div class="toggle-switch-wrap">
+                      <input type="checkbox" id="instagram_enabled" name="instagram_enabled" class="toggle-input">
+                      <span class="toggle-switch" aria-hidden="true"></span>
+                    </div>
+                  </label>
+
+                  <label class="toggle-row" for="facebook_enabled">
+                    <div class="toggle-info">
+                      <span class="platform-icon platform-facebook" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                      </span>
+                      <div>
+                        <strong class="toggle-name">Facebook Page</strong>
+                        <span class="toggle-desc">Synchroniser les posts Facebook marqués</span>
+                      </div>
+                    </div>
+                    <div class="toggle-switch-wrap">
+                      <input type="checkbox" id="facebook_enabled" name="facebook_enabled" class="toggle-input">
+                      <span class="toggle-switch" aria-hidden="true"></span>
+                    </div>
+                  </label>
+
+                  <label class="toggle-row" for="linkedin_enabled">
+                    <div class="toggle-info">
+                      <span class="platform-icon platform-linkedin" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                          <rect x="2" y="9" width="4" height="12"></rect>
+                          <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                      </span>
+                      <div>
+                        <strong class="toggle-name">LinkedIn</strong>
+                        <span class="toggle-desc">Synchroniser les posts LinkedIn (si configuré)</span>
+                      </div>
+                    </div>
+                    <div class="toggle-switch-wrap">
+                      <input type="checkbox" id="linkedin_enabled" name="linkedin_enabled" class="toggle-input">
+                      <span class="toggle-switch" aria-hidden="true"></span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Synchronisation automatique</h3>
+                  <p class="card-subtitle">Planifier la synchronisation selon le cron défini</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="toggle-group">
+                  <label class="toggle-row" for="sync_auto_enabled">
+                    <div class="toggle-info">
+                      <span class="platform-icon platform-auto" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                      </span>
+                      <div>
+                        <strong class="toggle-name">Sync automatique activée</strong>
+                        <span class="toggle-desc">Les projets se synchronisent selon le planning CRON</span>
+                      </div>
+                    </div>
+                    <div class="toggle-switch-wrap">
+                      <input type="checkbox" id="sync_auto_enabled" name="sync_auto_enabled" class="toggle-input">
+                      <span class="toggle-switch" aria-hidden="true"></span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <div id="config-message" class="form-feedback" role="alert" aria-live="polite"></div>
+              <button type="submit" class="btn btn-primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                  <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                  <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+                Enregistrer
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ── SYNC ── -->
+        <section id="view-sync" class="view" aria-label="Synchronisation">
+          <div class="view-toolbar">
+            <div class="toolbar-left">
+              <h2 class="view-heading">Synchronisation</h2>
+            </div>
+          </div>
+
+          <div class="sync-hero card">
+            <div class="sync-hero-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+            </div>
+            <div class="sync-hero-body">
+              <h3 class="sync-hero-title">Synchronisation manuelle</h3>
+              <p class="sync-hero-desc">Importer immédiatement les derniers posts depuis les réseaux sociaux configurés.</p>
+            </div>
+            <button class="btn btn-primary btn-lg" id="btn-trigger-sync">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+              Lancer la synchronisation
+            </button>
+          </div>
+
+          <div id="sync-status" class="sync-status-card" role="status" aria-live="polite"></div>
+
+          <div class="card no-pad">
+            <div class="card-header" style="padding:1.25rem 1.5rem;">
+              <div class="card-title-group">
+                <h3 class="card-title">Historique</h3>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table" id="sync-history-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Plateforme</th>
+                    <th>Statut</th>
+                    <th>Récupérés</th>
+                    <th>Filtrés</th>
+                    <th>Insérés</th>
+                    <th>Mis à jour</th>
+                  </tr>
+                </thead>
+                <tbody id="sync-history-tbody">
+                  <tr>
+                    <td colspan="7" class="table-placeholder">
+                      <div class="spinner" aria-label="Chargement…"></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: Edit Project ===== -->
+  <div class="modal" id="modal-edit-project" role="dialog" aria-modal="true" aria-labelledby="modal-edit-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-edit-title">Modifier le projet</h3>
+        <button class="modal-close" aria-label="Fermer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-project-form" novalidate>
+          <input type="hidden" id="edit-project-id">
+
+          <div class="field">
+            <label class="field-label" for="edit-title">Titre <span class="required">*</span></label>
+            <input type="text" id="edit-title" name="title" class="field-input" required>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="edit-location">Lieu</label>
+            <input type="text" id="edit-location" name="location" class="field-input" placeholder="ex: Auriol, 13390">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="edit-text_original">Texte original</label>
+            <textarea id="edit-text_original" name="text_original" class="field-textarea" rows="4"></textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="edit-summary">Résumé</label>
+            <textarea id="edit-summary" name="summary" class="field-textarea" rows="3"></textarea>
+          </div>
+
+          <div class="field field-toggle-inline">
+            <div class="toggle-switch-wrap">
+              <input type="checkbox" id="edit-is_active" name="is_active" class="toggle-input">
+              <span class="toggle-switch" aria-hidden="true"></span>
+            </div>
+            <label class="field-label" for="edit-is_active" style="margin:0;">Projet visible sur le site</label>
+          </div>
+
+          <!-- Section média -->
+          <div class="field">
+            <label class="field-label">Image du projet</label>
+
+            <!-- Prévisualisation de l'image existante -->
+            <div id="edit-media-preview" class="media-preview-wrap" style="display:none;">
+              <img id="edit-media-img" src="" alt="Image du projet" class="media-preview-img">
+              <button type="button" id="edit-media-remove" class="media-remove-btn" aria-label="Supprimer l'image">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <!-- Option 1 : URL -->
+            <div class="media-input-row">
+              <input type="url" id="edit-media-url" class="field-input" placeholder="https://… ou coller une URL d'image">
+              <button type="button" id="edit-media-url-apply" class="btn btn-secondary btn-sm">Appliquer</button>
+            </div>
+
+            <!-- Option 2 : Upload fichier -->
+            <div class="media-upload-row">
+              <label class="media-file-label" for="edit-media-file">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Choisir un fichier
+              </label>
+              <input type="file" id="edit-media-file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" style="display:none;">
+              <span id="edit-media-filename" class="media-filename">Aucun fichier sélectionné</span>
+            </div>
+
+            <!-- Barre de progression -->
+            <div id="edit-media-progress" class="media-progress" style="display:none;">
+              <div class="media-progress-bar" id="edit-media-progress-bar"></div>
+            </div>
+            <p id="edit-media-status" class="field-hint" style="display:none;"></p>
+
+            <!-- Champ caché pour la valeur finale (URL) -->
+            <input type="hidden" id="edit-media-value">
+          </div>
+
+          <div id="edit-project-message" class="form-feedback" role="alert" aria-live="polite"></div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ghost modal-close">Annuler</button>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: Add Project ===== -->
+  <div class="modal" id="modal-add-project" role="dialog" aria-modal="true" aria-labelledby="modal-add-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-add-title">Ajouter un projet</h3>
+        <button class="modal-close" aria-label="Fermer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="add-project-form" novalidate>
+
+          <div class="field">
+            <label class="field-label" for="add-title">Titre <span class="required">*</span></label>
+            <input type="text" id="add-title" name="title" class="field-input" required>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="add-location">Lieu</label>
+            <input type="text" id="add-location" name="location" class="field-input" placeholder="Auriol, 13390">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="add-url">URL du post <span class="field-optional">(optionnel)</span></label>
+            <input type="url" id="add-url" name="url" class="field-input" placeholder="https://…">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="add-text_original">Description</label>
+            <textarea id="add-text_original" name="text_original" class="field-textarea" rows="5"></textarea>
+            <p class="field-hint">Le résumé sera généré automatiquement par IA.</p>
+          </div>
+
+          <!-- Section média -->
+          <div class="field">
+            <label class="field-label">Image du projet <span class="field-optional">(optionnel)</span></label>
+
+            <!-- Prévisualisation -->
+            <div id="add-media-preview" class="media-preview-wrap" style="display:none;">
+              <img id="add-media-img" src="" alt="Image du projet" class="media-preview-img">
+              <button type="button" id="add-media-remove" class="media-remove-btn" aria-label="Supprimer l'image">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <!-- Option 1 : URL -->
+            <div class="media-input-row">
+              <input type="url" id="add-media-url" class="field-input" placeholder="https://… ou coller une URL d'image">
+              <button type="button" id="add-media-url-apply" class="btn btn-secondary btn-sm">Appliquer</button>
+            </div>
+
+            <!-- Option 2 : Upload fichier -->
+            <div class="media-upload-row">
+              <label class="media-file-label" for="add-media-file">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Choisir un fichier
+              </label>
+              <input type="file" id="add-media-file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" style="display:none;">
+              <span id="add-media-filename" class="media-filename">Aucun fichier sélectionné</span>
+            </div>
+
+            <!-- Barre de progression -->
+            <div id="add-media-progress" class="media-progress" style="display:none;">
+              <div class="media-progress-bar" id="add-media-progress-bar"></div>
+            </div>
+            <p id="add-media-status" class="field-hint" style="display:none;"></p>
+
+            <!-- Champ caché pour la valeur finale (URL) -->
+            <input type="hidden" id="add-media-value">
+          </div>
+
+          <div id="add-project-message" class="form-feedback" role="alert" aria-live="polite"></div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ghost modal-close">Annuler</button>
+            <button type="submit" class="btn btn-primary">Créer le projet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tooltip global (géré par initTooltip() dans admin.js) -->
+  <div id="bra-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script src="/admin/js/admin.js"></script>
+</body>
+</html>

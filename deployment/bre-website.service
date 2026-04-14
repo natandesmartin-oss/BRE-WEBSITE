@@ -1,0 +1,47 @@
+# ========================================
+# Systemd Service pour BRE Website
+# Fichier à placer dans: /etc/systemd/system/bre-website.service
+# ========================================
+
+[Unit]
+Description=BRE Website - Node.js Server
+Documentation=https://github.com/votre-repo/bre-website
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+
+# Working Directory
+WorkingDirectory=/var/www/bre-website
+
+# Environment
+Environment=NODE_ENV=production
+EnvironmentFile=/var/www/bre-website/.env
+
+# Commande de démarrage
+ExecStart=/usr/bin/node /var/www/bre-website/backend/src/server.js
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Limites de ressources (optionnel)
+LimitNOFILE=65536
+MemoryLimit=512M
+
+# Logs (vers journald)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=bre-website
+
+# Security hardening (optionnel)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/bre-website/backend/data /var/www/bre-website/backend/logs
+
+[Install]
+WantedBy=multi-user.target
